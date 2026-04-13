@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="mb-4">Edit Product</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <form method="POST">
+            <div class="mb-3">
+                <label for="name" class="form-label">Product Name *</label>
+                <input type="text" class="form-control" id="name" name="name" value="{{ product.name }}" required>
+            </div>
+            
+            <div class="mb-3">
+                <label for="category" class="form-label">Category *</label>
+                <select class="form-select" id="category" name="category" required>
+                    <option value="Vegetables" {% if product.category == 'Vegetables' %}selected{% endif %}>Vegetables</option>
+                    <option value="Fruits" {% if product.category == 'Fruits' %}selected{% endif %}>Fruits</option>
+                    <option value="Dairy" {% if product.category == 'Dairy' %}selected{% endif %}>Dairy</option>
+                    <option value="Bakery" {% if product.category == 'Bakery' %}selected{% endif %}>Bakery</option>
+                    <option value="Beverages" {% if product.category == 'Beverages' %}selected{% endif %}>Beverages</option>
+                    <option value="Snacks" {% if product.category == 'Snacks' %}selected{% endif %}>Snacks</option>
+                    <option value="Other" {% if product.category == 'Other' %}selected{% endif %}>Other</option>
+                </select>
+            </div>
+            
+            <div class="mb-3">
+                <label for="price" class="form-label">Price ($) *</label>
+                <input type="number" step="0.01" class="form-control" id="price" name="price" value="{{ product.price }}" required>
+            </div>
+            
+            <div class="mb-3">
+                <label for="quantity" class="form-label">Quantity *</label>
+                <input type="number" class="form-control" id="quantity" name="quantity" value="{{ product.quantity }}" required>
+            </div>
+            
+            <div class="mb-3">
+                <label for="description" class="form-label">Description</label>
+                <textarea class="form-control" id="description" name="description" rows="3">{{ product.description }}</textarea>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Update Product</button>
+            <a href="{{ url_for('products') }}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
