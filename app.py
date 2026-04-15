@@ -11,9 +11,13 @@ app = Flask(__name__)
 app.secret_key = os.getenv('SECRET_KEY', 'your-secret-key-here')
 
 # MongoDB Connection
-MONGO_URI = os.getenv('MONGO_URI', 'mongodb://localhost:27017/')
+MONGO_URI = "mongodb+srv://shreevedha:Shreevedha%40123@cluster0.ocpfdks.mongodb.net/Shreevedhadb?retryWrites=true&w=majority&appName=Cluster0"
+
 client = MongoClient(MONGO_URI)
-db = client['supermarket_db']
+
+# Your Atlas DB name
+db = client['Shreevedhadb']
+
 products_collection = db['products']
 sales_collection = db['sales']
 
